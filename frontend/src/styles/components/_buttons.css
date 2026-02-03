@@ -1,0 +1,84 @@
+/**
+ * Button Components
+ * All button variants and states
+ */
+
+.btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm;
+    transition: all var(--transition-fast);
+}
+
+/* Primary - Main CTA */
+.btn-primary {
+    @apply bg-accent-primary text-white;
+}
+
+.btn-primary:hover {
+    @apply bg-accent-primary-hover;
+    box-shadow: 0 0 20px var(--color-accent-30);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* Secondary - Outlined */
+.btn-secondary {
+    @apply bg-transparent text-text-secondary;
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    @apply text-text-primary;
+    border-color: var(--color-border-hover);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Ghost - Minimal */
+.btn-ghost {
+    @apply bg-transparent text-text-muted;
+}
+
+.btn-ghost:hover {
+    @apply text-text-secondary;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Danger - Destructive actions */
+.btn-danger {
+    @apply text-accent-error;
+    background: var(--color-surface);
+    border: 1px solid var(--color-error-muted);
+}
+
+.btn-danger:hover {
+    background: var(--color-error-muted);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Success */
+.btn-success {
+    background: var(--color-success-muted);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #10b981;
+}
+
+.btn-success:hover {
+    background: rgba(16, 185, 129, 0.25);
+}
+
+/* Error */
+.btn-error {
+    background: var(--color-error-muted);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+}
+
+.btn-error:hover {
+    background: rgba(239, 68, 68, 0.25);
+}
+
+/* Size: Small */
+.btn-sm {
+    @apply px-3 py-1.5 text-xs;
+}

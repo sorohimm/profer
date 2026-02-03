@@ -1,0 +1,84 @@
+/**
+ * Profile Type Cards & Timing Presets
+ */
+
+/* Profile Type Grid */
+.profile-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.profile-type-card {
+    @apply relative flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all text-left;
+    background: var(--color-surface-elevated);
+    border-color: var(--color-border);
+}
+
+.profile-type-card:hover {
+    border-color: var(--color-border-hover);
+}
+
+.profile-type-card.active {
+    border-color: var(--color-accent);
+    background: var(--color-accent-5);
+}
+
+.profile-type-icon {
+    @apply w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-muted);
+}
+
+.profile-type-icon.active {
+    background: var(--color-accent-15);
+    color: var(--color-accent);
+}
+
+.profile-type-info {
+    @apply flex flex-col min-w-0;
+}
+
+.profile-type-label {
+    @apply text-sm font-medium text-text-primary;
+}
+
+.profile-type-desc {
+    @apply text-xs text-text-muted truncate;
+}
+
+.profile-type-check {
+    @apply absolute top-2 right-2 w-5 h-5 rounded-full flex items-center justify-center opacity-0 transition-opacity;
+    background: var(--color-accent);
+    color: #fff;
+}
+
+.profile-type-check.active {
+    opacity: 1;
+}
+
+/* Timing Preset Chips */
+.timing-preset {
+    @apply px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+}
+
+.timing-preset:hover {
+    border-color: var(--color-border-hover);
+    color: var(--color-text-secondary);
+}
+
+.timing-preset.active {
+    background: var(--color-accent-10);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .profile-type-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

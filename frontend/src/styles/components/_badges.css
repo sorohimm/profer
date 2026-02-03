@@ -1,0 +1,113 @@
+/**
+ * Badge & Status Indicator Components
+ */
+
+/* Base Badge */
+.badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-secondary);
+}
+
+.badge-primary {
+    background: var(--color-accent-muted);
+    color: var(--color-accent);
+}
+
+.badge-success {
+    background: var(--color-success-muted);
+    color: #10b981;
+}
+
+.badge-warning {
+    background: var(--color-warning-muted);
+    color: #f59e0b;
+}
+
+.badge-error {
+    background: var(--color-error-muted);
+    color: #ef4444;
+}
+
+/* Profile Type Badges */
+.badge-heap {
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--color-heap);
+}
+
+.badge-cpu {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--color-cpu);
+}
+
+.badge-goroutine {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--color-goroutine);
+}
+
+.badge-block {
+    background: rgba(236, 72, 153, 0.15);
+    color: var(--color-block);
+}
+
+.badge-mutex {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--color-mutex);
+}
+
+.badge-allocs {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--color-allocs);
+}
+
+/* Status Dot Indicators */
+.status-dot {
+    @apply w-2 h-2 rounded-full flex-shrink-0;
+}
+
+.status-dot-online {
+    background: var(--color-success);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+}
+
+.status-dot-offline {
+    background: #525252;
+}
+
+.status-dot-warning {
+    background: var(--color-warning);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+    animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+.status-dot-error {
+    background: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+.status-dot-checking {
+    background: #6b7280;
+    animation: pulse-checking 1s ease-in-out infinite;
+}
+
+@keyframes pulse-checking {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+@keyframes pulse-subtle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Status Badge (with text) */
+.status-badge {
+    @apply flex items-center gap-2 px-2 py-1 rounded;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    min-width: 80px;
+}
+
+.status-text {
+    @apply text-xs font-mono;
+}

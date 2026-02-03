@@ -1,0 +1,42 @@
+/**
+ * Table Components
+ * Supabase-like table styling
+ */
+
+.table-container {
+    @apply rounded-lg overflow-hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+table {
+    @apply w-full;
+}
+
+table thead {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+table th {
+    @apply text-left text-xs font-medium py-3 px-4 uppercase tracking-wider;
+    color: var(--color-text-muted);
+    border-bottom: 1px solid var(--color-border);
+}
+
+table tbody tr {
+    border-bottom: 1px solid rgba(31, 31, 31, 0.5);
+    transition: background var(--transition-fast);
+}
+
+table tbody tr:last-child {
+    border-bottom: none;
+}
+
+table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+table td {
+    @apply py-3 px-4 text-sm;
+    color: var(--color-text-secondary);
+}

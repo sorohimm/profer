@@ -1,0 +1,458 @@
+/**
+ * Chart Components
+ * Sparklines, chart tiles, responsive charts
+ */
+
+/* Sparkline Container */
+.sparkline-container {
+    @apply flex flex-col gap-2 px-4 pb-3 pt-2;
+    border-top: 1px solid var(--color-border);
+    background: rgba(0, 0, 0, 0.15);
+    transition: all var(--transition-medium);
+}
+
+.sparkline-container.expanded {
+    @apply gap-4 py-4;
+}
+
+.sparkline-toolbar {
+    @apply flex flex-wrap items-center gap-4;
+}
+
+/* Time Range Selector */
+.time-range-selector {
+    @apply flex items-center gap-1;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    padding: 2px;
+}
+
+.time-range-btn {
+    @apply px-2 py-1 text-2xs font-medium rounded transition-all;
+    color: var(--color-text-muted);
+}
+
+.time-range-btn:hover {
+    color: var(--color-text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.time-range-btn.active {
+    color: var(--color-accent);
+    background: var(--color-accent-15);
+}
+
+.time-range-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Chart Date Input */
+.chart-date-input {
+    @apply py-1 pl-2 pr-7 text-xs rounded;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    min-width: 170px;
+}
+
+.chart-date-input::-webkit-calendar-picker-indicator {
+    filter: invert(0.6);
+    cursor: pointer;
+}
+
+.chart-date-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+/* Refresh Controls */
+.refresh-control {
+    @apply flex items-center;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.refresh-btn {
+    @apply p-1.5 transition-all;
+    color: var(--color-text-muted);
+    border-right: 1px solid var(--color-border);
+}
+
+.refresh-btn:hover {
+    color: var(--color-text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.refresh-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.refresh-btn.auto {
+    color: var(--color-accent);
+    background: var(--color-accent-10);
+}
+
+.refresh-btn svg.spinning {
+    animation: spin 2s linear infinite;
+}
+
+.refresh-interval-select {
+    @apply px-2 py-1 text-xs;
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    cursor: pointer;
+}
+
+.refresh-interval-select:focus {
+    outline: none;
+}
+
+/* Sparkline Grid */
+.sparkline-grid {
+    @apply flex flex-wrap items-center gap-4;
+}
+
+.sparkline-grid.expanded {
+    @apply grid gap-4;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.sparkline-wrapper {
+    @apply flex items-center gap-1.5;
+    transition: all var(--transition-medium);
+}
+
+.sparkline-wrapper.expanded {
+    @apply flex-col items-start gap-2 p-4 rounded-lg;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--color-border);
+}
+
+.sparkline-wrapper.expanded:hover {
+    border-color: var(--color-border-hover);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.sparkline-wrapper.expanded .relative {
+    width: 100%;
+}
+
+.sparkline-wrapper.expanded svg {
+    width: 100%;
+}
+
+.sparkline-header {
+    @apply flex items-center gap-2 mb-1;
+}
+
+.sparkline-stats {
+    @apply flex items-center justify-between w-full text-xs mt-1 flex-wrap gap-1;
+}
+
+/* Sparkline Tooltip */
+.sparkline-tooltip {
+    @apply px-3 py-2 rounded-lg shadow-lg;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    z-index: var(--z-tooltip);
+    pointer-events: none;
+    min-width: 120px;
+}
+
+.sparkline-tooltip-time {
+    @apply text-xs text-text-muted mb-1;
+}
+
+.sparkline-tooltip-value {
+    @apply text-sm font-mono font-medium;
+}
+
+.sparkline-tooltip-label {
+    @apply text-2xs text-text-muted uppercase tracking-wider;
+}
+
+.sparkline-tooltip-hint {
+    @apply text-2xs text-text-muted mt-1 opacity-70;
+}
+
+/* Chart Tiles */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.chart-tile {
+    @apply rounded-lg overflow-hidden;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--color-border);
+}
+
+.chart-tile:hover {
+    border-color: var(--color-border-hover);
+}
+
+.chart-tile-header {
+    @apply flex items-center justify-between px-4 py-3;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.chart-tile-body {
+    @apply p-4;
+}
+
+.chart-tile-empty {
+    @apply flex items-center justify-center py-8 text-sm text-text-muted;
+    background: rgba(39, 39, 42, 0.9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.chart-tile-footer {
+    @apply px-4 py-2;
+    border-top: 1px solid var(--color-border);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* Chart Menu Trigger */
+.chart-menu-trigger {
+    @apply p-1 rounded transition-colors;
+    color: var(--color-text-muted);
+}
+
+.chart-menu-trigger:hover {
+    color: var(--color-text-secondary);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.chart-menu-trigger.active {
+    color: var(--color-accent);
+    background: var(--color-accent-15);
+}
+
+/* Responsive Chart Component */
+.responsive-chart-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    min-width: 120px;
+    min-height: 60px;
+}
+
+.responsive-chart-container.responsive-chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(39, 39, 42, 0.9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 8px;
+}
+
+.responsive-chart-container.is-resizing .responsive-chart-svg {
+    transition: none;
+}
+
+.responsive-chart-controls {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.responsive-chart-controls > * {
+    pointer-events: auto;
+}
+
+.responsive-chart-value {
+    @apply text-xs font-mono text-text-muted flex-shrink-0;
+    background: rgba(var(--color-surface-rgb), 0.7);
+    backdrop-filter: blur(4px);
+    @apply px-1.5 py-0.5 rounded;
+}
+
+.responsive-chart-value.trend-up {
+    @apply text-amber-400;
+}
+
+.responsive-chart-value.trend-down {
+    @apply text-emerald-400;
+}
+
+.responsive-chart-body {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    z-index: 5;
+}
+
+.responsive-chart-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    cursor: pointer;
+}
+
+.responsive-chart-tooltip {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    z-index: 200;
+    pointer-events: none;
+    @apply px-3 py-2 rounded-lg shadow-xl;
+    @apply bg-linear-surface-elevated border border-linear-border;
+    @apply text-xs text-center whitespace-nowrap;
+    animation: fadeIn 100ms ease-out;
+    max-width: 180px;
+}
+
+.responsive-chart-tooltip-time {
+    @apply text-text-muted mb-0.5;
+}
+
+.responsive-chart-tooltip-value {
+    @apply font-semibold font-mono text-sm;
+}
+
+.responsive-chart-tooltip-label {
+    @apply text-text-muted text-2xs mt-0.5;
+}
+
+.responsive-chart-tooltip-hint {
+    @apply text-text-muted text-2xs mt-1 opacity-60;
+}
+
+/* Integration with dashboard panel */
+.chart-dashboard-panel .responsive-chart-container {
+    padding: 0;
+}
+
+.chart-dashboard-panel .responsive-chart-controls {
+    top: 0.25rem;
+    right: 0.5rem;
+}
+
+/* Chart Legend Stats - inline hover data display */
+.chart-legend-stats {
+    @apply flex items-center gap-1.5 text-sm font-mono;
+}
+
+.chart-legend-stats-label {
+    @apply text-text-secondary font-medium;
+}
+
+.chart-legend-stats-separator {
+    @apply text-text-muted;
+}
+
+.chart-legend-stats-value {
+    @apply font-semibold tabular-nums;
+    min-width: 4ch; /* Prevent jumping on value changes */
+    /* Color is set inline via style prop */
+}
+
+.chart-legend-stats-divider {
+    @apply text-text-muted opacity-40 mx-0.5;
+}
+
+/* Fixed width container for time/live to prevent layout shift */
+.chart-legend-stats-time-container {
+    min-width: 4rem;
+    @apply text-xs;
+}
+
+.chart-legend-stats-time {
+    @apply text-text-muted tabular-nums;
+}
+
+/* Live indicator */
+.chart-legend-stats-live {
+    @apply flex items-center gap-1 text-emerald-400;
+}
+
+.chart-legend-stats-live-dot {
+    @apply w-1.5 h-1.5 rounded-full bg-emerald-400;
+    animation: pulse-live 2s ease-in-out infinite;
+}
+
+@keyframes pulse-live {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* Responsive Chart Header with Legend Stats */
+.responsive-chart-header {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 20;
+    pointer-events: none;
+    background: rgba(var(--color-surface-rgb), 0.7);
+    backdrop-filter: blur(4px);
+    @apply px-2 py-1 rounded;
+    width: fit-content;
+}
+
+.responsive-chart-trend {
+    @apply text-xs font-mono;
+}
+
+.responsive-chart-trend.trend-up {
+    @apply text-amber-400;
+}
+
+.responsive-chart-trend.trend-down {
+    @apply text-emerald-400;
+}
+
+/* Gap Indicator - inline display */
+.chart-gap-indicator,
+.responsive-chart-gap-indicator {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.chart-gap-label,
+.responsive-chart-gap-label {
+    @apply font-semibold;
+    color: #ef4444;
+}
+
+.chart-gap-time,
+.responsive-chart-gap-time {
+    @apply text-text-muted font-mono;
+}
+
+.chart-gap-duration,
+.responsive-chart-gap-duration {
+    @apply text-text-muted opacity-70;
+}

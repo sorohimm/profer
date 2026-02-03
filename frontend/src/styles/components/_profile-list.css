@@ -1,0 +1,292 @@
+/**
+ * Profile List Components
+ * Groups, rows, filters, pagination
+ */
+
+/* Collapsible Groups (Linear-style) */
+.profile-group {
+    @apply rounded-lg overflow-hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.profile-group-header-wrapper {
+    @apply flex flex-col;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.profile-group-header {
+    @apply flex items-center justify-between px-4 py-3 cursor-pointer select-none;
+    transition: background var(--transition-fast);
+}
+
+.profile-group-header:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.profile-group-chevron {
+    @apply w-4 h-4 text-text-muted;
+    transition: transform var(--transition-fast);
+}
+
+.profile-group-chevron.expanded {
+    transform: rotate(180deg);
+}
+
+.profile-group-content {
+    overflow: hidden;
+    transition: max-height var(--transition-medium);
+}
+
+.profile-group-content.collapsed {
+    max-height: 0;
+}
+
+/* Profile Row (Compact) */
+.profile-row {
+    @apply flex items-center gap-4 px-4 py-2.5;
+    border-bottom: 1px solid var(--color-border);
+    transition: background var(--transition-fast);
+}
+
+.profile-row:last-child {
+    border-bottom: none;
+}
+
+.profile-row:hover {
+    background: var(--color-surface-hover);
+}
+
+.profile-row.selected {
+    background: rgba(62, 207, 142, 0.08);
+}
+
+/* Time Group Headers */
+.time-group-header {
+    @apply px-4 py-2 text-xs font-medium uppercase tracking-wider;
+    color: var(--color-text-muted);
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Load Indicator (Progress Bar) */
+.load-indicator {
+    @apply relative h-1.5 rounded-full overflow-hidden;
+    width: 64px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.load-indicator-fill {
+    @apply absolute inset-y-0 left-0 rounded-full;
+    transition: width var(--transition-fast);
+}
+
+.load-indicator-fill.low {
+    background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.load-indicator-fill.medium {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.load-indicator-fill.high {
+    background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+/* Filter Panel */
+.filter-panel {
+    @apply rounded-lg p-4;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.filter-chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer select-none;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-secondary);
+    border: 1px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.filter-chip:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text);
+}
+
+.filter-chip.active {
+    background: var(--color-accent-muted);
+    color: var(--color-accent);
+    border-color: var(--color-accent-30);
+}
+
+.filter-chip-clear {
+    @apply ml-1 opacity-60 hover:opacity-100;
+    transition: opacity var(--transition-fast);
+}
+
+/* Filter Groups */
+.filter-group {
+    @apply flex items-center gap-1.5;
+}
+
+.filter-label {
+    @apply text-2xs text-text-muted uppercase tracking-wider;
+}
+
+.type-filter-selector,
+.size-filter-selector {
+    @apply flex items-center gap-1;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    padding: 2px;
+}
+
+.type-filter-btn,
+.size-filter-btn {
+    @apply px-2 py-1 text-2xs font-medium rounded transition-all;
+    color: var(--color-text-muted);
+}
+
+.type-filter-btn:hover,
+.size-filter-btn:hover {
+    color: var(--color-text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.type-filter-btn.active,
+.size-filter-btn.active {
+    color: var(--color-accent);
+    background: var(--color-accent-15);
+}
+
+/* Date Interval Inputs */
+.date-interval-row {
+    @apply flex items-center gap-2;
+}
+
+.date-interval-num {
+    @apply flex items-center justify-center w-5 h-5 rounded text-xs font-medium;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-muted);
+}
+
+.date-interval-inputs {
+    @apply flex items-center gap-2 px-2 py-1.5 rounded-lg;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.date-interval-input {
+    @apply text-xs font-mono bg-transparent outline-none;
+    color: var(--color-text-secondary);
+    border: none;
+    width: 150px;
+}
+
+.date-interval-input:focus {
+    color: var(--color-text);
+}
+
+.date-interval-input::-webkit-calendar-picker-indicator {
+    filter: invert(0.6);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity var(--transition-fast);
+}
+
+.date-interval-input::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+.date-interval-sep {
+    @apply text-xs;
+    color: var(--color-text-muted);
+}
+
+.date-interval-remove {
+    @apply flex items-center justify-center w-6 h-6 rounded;
+    color: var(--color-text-muted);
+    transition: all var(--transition-fast);
+}
+
+.date-interval-remove:hover {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+}
+
+/* Pagination */
+.pagination-btn {
+    @apply flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg transition-all;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.pagination-btn:hover:not(:disabled) {
+    color: var(--color-text-secondary);
+    border-color: var(--color-border-hover);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-num {
+    @apply w-8 h-8 flex items-center justify-center text-sm font-medium rounded-lg transition-all;
+    color: var(--color-text-muted);
+}
+
+.pagination-num:hover {
+    color: var(--color-text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.pagination-num.active {
+    color: var(--color-accent);
+    background: var(--color-accent-15);
+}
+
+/* Diff View Lines */
+.diff-line-added {
+    border-left: 3px solid #10b981;
+    background: var(--color-success-muted);
+}
+
+.diff-line-removed {
+    border-left: 3px solid #ef4444;
+    background: var(--color-error-muted);
+}
+
+.diff-line-changed {
+    border-left: 3px solid #f59e0b;
+    background: var(--color-warning-muted);
+}
+
+/* Stats Grid */
+.stats-grid {
+    @apply grid grid-cols-2 gap-3;
+}
+
+.stat-card {
+    @apply rounded-lg p-3;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--color-border);
+}
+
+.stat-label {
+    @apply text-xs text-text-muted mb-1;
+}
+
+.stat-value {
+    @apply text-lg font-semibold text-text-primary font-mono;
+}
+
+/* Mini Flame Graph Container */
+.mini-flamegraph {
+    @apply rounded-lg overflow-hidden;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--color-border);
+    height: 200px;
+}

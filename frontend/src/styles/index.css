@@ -1,0 +1,59 @@
+/**
+ * Profer Design System
+ * Main CSS Entry Point
+ *
+ * Note: All @import statements must come BEFORE @tailwind directives
+ * per CSS specification requirements.
+ */
+
+/* ===== Imports (must be first) ===== */
+
+/* Base */
+@import './base/_variables.css';
+@import './base/_reset.css';
+@import './base/_typography.css';
+@import './base/_scrollbar.css';
+
+/* Layout */
+@import './layout/_backgrounds.css';
+@import './layout/_dashboard-grid.css';
+
+/* Components - Core UI */
+@import './components/_buttons.css';
+@import './components/_cards.css';
+@import './components/_inputs.css';
+@import './components/_badges.css';
+@import './components/_tables.css';
+
+/* Components - Overlays */
+@import './components/_modals.css';
+@import './components/_tooltip.css';
+@import './components/_context-menu.css';
+
+/* Components - Navigation */
+@import './components/_sidebar.css';
+
+/* Components - Feedback */
+@import './components/_loader.css';
+@import './components/_alerts.css';
+
+/* Components - Forms */
+@import './components/_forms-advanced.css';
+@import './components/_profile-cards.css';
+
+/* Components - Data Display */
+@import './components/_profile-list.css';
+@import './components/_charts.css';
+@import './components/_target.css';
+
+/* Components - Actions */
+@import './components/_selection-bar.css';
+
+/* Utils */
+@import './utils/_animations.css';
+@import './utils/_helpers.css';
+
+/* ===== Tailwind (must come after imports) ===== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

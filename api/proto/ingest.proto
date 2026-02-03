@@ -1,0 +1,209 @@
+syntax = "proto3";
+
+package profer.ingest.v1;
+
+option go_package = "github.com/sorohimm/profer/api/ingestpb";
+
+import "google/protobuf/timestamp.proto";
+
+// IngestService handles profile ingestion from agents.
+service IngestService {
+  // IngestProfile sends a profile to the server.
+  rpc IngestProfile(IngestProfileRequest) returns (IngestProfileResponse);
+
+  // StreamProfiles allows streaming multiple profiles in a single connection.
+  rpc StreamProfiles(stream IngestProfileRequest) returns (stream IngestProfileResponse);
+
+  // Heartbeat sends a status signal to indicate the agent is alive.
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+
+  // RegisterAgent registers an agent with its configuration.
+  // Called once on agent startup to create/update target with agent's config.
+  rpc RegisterAgent(RegisterAgentRequest) returns (RegisterAgentResponse);
+
+  // GetProvisioning returns remote configuration for the agent.
+  rpc GetProvisioning(ProvisioningRequest) returns (ProvisioningResponse);
+
+  // WatchProvisioning streams configuration updates to the agent in real-time.
+  rpc WatchProvisioning(ProvisioningRequest) returns (stream ProvisioningResponse);
+}
+
+// HeartbeatRequest contains the agent status information.
+message HeartbeatRequest {
+  string service_name = 1;
+  map<string, string> labels = 2;
+  ProfileMetadata metadata = 3;
+}
+
+// HeartbeatResponse contains the server's response to the heartbeat.
+message HeartbeatResponse {
+  bool success = 1;
+  // next_interval_ms suggests the interval for the next heartbeat (0 = use default).
+  int64 next_interval_ms = 2;
+}
+
+// RegisterAgentRequest contains the agent's configuration to register with the server.
+message RegisterAgentRequest {
+  // service_name identifies the service/agent.
+  string service_name = 1;
+
+  // labels are key-value pairs for the agent.
+  map<string, string> labels = 2;
+
+  // profiles contains per-profile-type settings from the agent.
+  // Each profile includes its own rate setting.
+  map<string, AgentProfileSettings> profiles = 3;
+
+  // config_hash is the hash of the agent's configuration for change detection.
+  string config_hash = 8;
+}
+
+// AgentProfileSettings contains per-profile-type settings from the agent.
+message AgentProfileSettings {
+  // interval_ns is the collection interval in nanoseconds.
+  int64 interval_ns = 1;
+
+  // duration_ns is the profile duration in nanoseconds (for CPU/Trace profiles).
+  int64 duration_ns = 2;
+
+  // debug is the debug level for goroutine profiles.
+  int32 debug = 3;
+
+  // force_gc_before_heap triggers GC before collecting heap profile for more accurate results.
+  bool force_gc_before_heap = 4;
+
+  // rate is the profiling rate. Meaning depends on profile type:
+  // - CPU: sampling rate in Hz (default 100)
+  // - Block: nanoseconds threshold for blocking events (default 1)
+  // - Mutex: fraction of mutex events to sample (default 1)
+  // - Heap/Allocs: bytes between samples (default 512KB)
+  int32 rate = 5;
+}
+
+// RegisterAgentResponse contains the server's response to agent registration.
+message RegisterAgentResponse {
+  // success indicates if the registration was successful.
+  bool success = 1;
+
+  // target_id is the ID of the created/updated target.
+  string target_id = 2;
+
+  // error contains the error message if success is false.
+  string error = 3;
+
+  // config_source indicates where the active config comes from.
+  // "code" = using SDK config, "ui" = using UI override config.
+  string config_source = 4;
+
+  // server_config contains the config to use if UI override is active.
+  // Only populated when config_source is "ui".
+  ProvisioningResponse server_config = 5;
+
+  // config_changed indicates if the SDK config hash changed from last time.
+  bool config_changed = 6;
+}
+
+// IngestProfileRequest contains the profile data and metadata.
+message IngestProfileRequest {
+  // service_name identifies the service sending the profile.
+  string service_name = 1;
+
+  // profile_type is the type of profile (cpu, heap, goroutine, etc.).
+  string profile_type = 2;
+
+  // data is the gzip-compressed pprof profile data.
+  bytes data = 3;
+
+  // collected_at is when the profile was collected.
+  google.protobuf.Timestamp collected_at = 4;
+
+  // duration_ns is the duration of CPU profiles in nanoseconds.
+  int64 duration_ns = 5;
+
+  // labels are key-value pairs for the profile.
+  map<string, string> labels = 6;
+
+  // metadata contains runtime information.
+  ProfileMetadata metadata = 7;
+}
+
+// ProfileMetadata contains runtime metadata from the agent.
+message ProfileMetadata {
+  string go_version = 1;
+  string runtime_os = 2;
+  string runtime_arch = 3;
+  int32 num_goroutine = 4;
+  int32 num_cpu = 5;
+  MemoryStats mem_stats = 6;
+}
+
+// MemoryStats contains memory statistics.
+message MemoryStats {
+  uint64 alloc = 1;
+  uint64 total_alloc = 2;
+  uint64 sys = 3;
+  uint32 num_gc = 4;
+  uint64 heap_alloc = 5;
+  uint64 heap_sys = 6;
+  uint64 heap_inuse = 7;
+}
+
+// IngestProfileResponse contains the result of profile ingestion.
+message IngestProfileResponse {
+  // id is the unique identifier of the stored profile.
+  string id = 1;
+
+  // size is the size of the stored profile in bytes.
+  int64 size = 2;
+
+  // success indicates if the ingestion was successful.
+  bool success = 3;
+
+  // error contains the error message if success is false.
+  string error = 4;
+}
+
+// ProvisioningRequest is sent by the agent to fetch remote configuration.
+message ProvisioningRequest {
+  // service_name identifies the service requesting configuration.
+  string service_name = 1;
+
+  // labels are key-value pairs for matching target configuration.
+  map<string, string> labels = 2;
+}
+
+// ProvisioningProfileSettings contains per-profile-type configuration.
+message ProvisioningProfileSettings {
+  // interval_ns is the collection interval in nanoseconds.
+  int64 interval_ns = 1;
+
+  // duration_ns is the profile duration in nanoseconds (for CPU/Trace profiles).
+  int64 duration_ns = 2;
+
+  // debug is the debug level for goroutine profiles (0=proto, 1=text, 2=full stacks).
+  int32 debug = 3;
+
+  // force_gc_before_heap triggers GC before collecting heap profile for more accurate results.
+  bool force_gc_before_heap = 4;
+
+  // rate is the profiling rate. Meaning depends on profile type:
+  // - CPU: sampling rate in Hz (default 100)
+  // - Block: nanoseconds threshold for blocking events (default 1)
+  // - Mutex: fraction of mutex events to sample (default 1)
+  // - Heap/Allocs: bytes between samples (default 512KB)
+  int32 rate = 5;
+}
+
+// ProvisioningResponse contains the remote configuration for the agent.
+message ProvisioningResponse {
+  // profiles maps profile type strings to their settings.
+  // Each profile includes its own rate setting.
+  map<string, ProvisioningProfileSettings> profiles = 1;
+
+  // enabled controls whether profiling should be active.
+  bool enabled = 3;
+
+  // is_ui_override indicates this config should override local SDK settings.
+  // When true, agent must apply all values from this response, ignoring local config.
+  bool is_ui_override = 7;
+}

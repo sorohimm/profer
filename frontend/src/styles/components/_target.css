@@ -1,0 +1,101 @@
+/**
+ * Target Components
+ * Target rows, headers, detail views
+ */
+
+/* Target Header */
+.target-header {
+    @apply flex items-center gap-3;
+}
+
+.target-icon {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center;
+    background: var(--color-accent-muted);
+}
+
+.target-name {
+    @apply text-sm font-medium text-text-primary;
+}
+
+.target-url {
+    @apply text-xs font-mono text-text-muted truncate max-w-[200px];
+}
+
+.target-stats {
+    @apply flex items-center gap-4 ml-auto;
+}
+
+.target-stat {
+    @apply flex flex-col items-end text-xs;
+}
+
+.target-stat strong {
+    @apply font-mono font-semibold text-text-secondary;
+}
+
+/* Target Row (List style) */
+.target-row-header {
+    @apply flex items-center gap-4 px-4 py-3;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.target-row {
+    @apply flex items-center gap-4 px-4 py-3 cursor-pointer;
+    border-bottom: 1px solid var(--color-border);
+    transition: background var(--transition-fast);
+}
+
+.target-row:last-child {
+    border-bottom: none;
+}
+
+.target-row:hover {
+    background: var(--color-surface-hover);
+}
+
+/* Target Detail Modal */
+.target-detail-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 150ms ease-out;
+}
+
+.target-detail-modal {
+    @apply relative flex flex-col w-full max-w-5xl rounded-xl;
+    max-height: calc(100vh - 2rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    animation: scaleIn 200ms ease-out;
+    overflow: hidden;
+}
+
+.target-detail-header {
+    @apply flex items-center justify-between flex-shrink-0 px-6 py-4;
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.target-detail-toolbar {
+    @apply flex items-center justify-between flex-shrink-0 px-6 py-3;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.target-detail-charts {
+    @apply flex-shrink-0 px-6 py-4;
+    background: rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.target-detail-list-header {
+    @apply flex items-center justify-between flex-shrink-0 px-6 py-3;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.target-detail-profiles {
+    @apply flex-1 overflow-y-auto min-h-0;
+    max-height: 300px;
+}

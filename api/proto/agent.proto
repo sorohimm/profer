@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package profer.agent.v1;
+
+option go_package = "github.com/sorohimm/profer/api/agentpb";
+
+// ProfileType represents the type of profile to collect.
+enum ProfileType {
+  PROFILE_TYPE_UNSPECIFIED = 0;
+  PROFILE_TYPE_CPU = 1;
+  PROFILE_TYPE_HEAP = 2;
+  PROFILE_TYPE_GOROUTINE = 3;
+  PROFILE_TYPE_ALLOCS = 4;
+  PROFILE_TYPE_BLOCK = 5;
+  PROFILE_TYPE_MUTEX = 6;
+  PROFILE_TYPE_THREADCREATE = 7;
+}
+
+// AgentInternalService is exposed by the SDK agent for pull-mode profiling.
+// The backend server connects to agents to collect profiles on-demand.
+service AgentInternalService {
+  // GetProfile streams profile data in chunks.
+  // This allows efficient transfer of large profiles without loading them entirely into memory.
+  rpc GetProfile(ProfileRequest) returns (stream ProfileResponse);
+}
+
+// ProfileRequest specifies which profile to collect.
+message ProfileRequest {
+  // Type of profile to collect.
+  ProfileType type = 1;
+
+  // Duration in seconds for CPU profiling.
+  // Ignored for other profile types.
+  int32 duration_seconds = 2;
+
+  // Debug level for goroutine/heap profiles (0 = binary, 1 = text, 2 = detailed).
+  int32 debug = 3;
+
+  // Sampling rate for profiling:
+  // - CPU: Hz (default 100)
+  // - Heap: bytes between samples (default 524288)
+  // - Block: nanoseconds between samples (1 = every block event)
+  // - Mutex: 1/rate events are reported (1 = every event)
+  int32 rate = 4;
+
+  // If true, run GC before collecting heap profile for more accurate results.
+  bool force_gc_before_heap = 5;
+}
+
+// ProfileResponse contains a chunk of profile data.
+message ProfileResponse {
+  // Chunk of profile data (typically 64KB).
+  bytes data_chunk = 1;
+
+  // Total size of the profile (sent in first chunk).
+  int64 total_size = 2;
+
+  // Sequence number of this chunk (0-indexed).
+  int32 chunk_index = 3;
+
+  // True if this is the last chunk.
+  bool is_last = 4;
+}

@@ -1,0 +1,29 @@
+/**
+ * Loader/Spinner Components
+ */
+
+.loader {
+    @apply w-5 h-5 rounded-full;
+    border: 2px solid var(--color-accent-20);
+    border-top-color: var(--color-accent);
+    animation: spin 0.8s linear infinite;
+}
+
+.loader-sm {
+    @apply w-4 h-4;
+}
+
+.loader-small {
+    @apply w-5 h-5 border-2 rounded-full animate-spin;
+    border-color: var(--color-border);
+    border-top-color: var(--color-accent);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Chart loading state */
+.sparkline-grid-loading {
+    @apply flex items-center justify-center py-4;
+}

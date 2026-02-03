@@ -1,0 +1,340 @@
+/**
+ * Dashboard Grid Layout
+ * React-grid-layout overrides and dashboard panel styles
+ */
+
+/* Profile Charts Dashboard */
+.profile-charts-dashboard {
+    @apply relative;
+}
+
+/* Grid Layout Base */
+.dashboard-grid {
+    @apply relative;
+}
+
+/* Edit mode background grid */
+.dashboard-grid.edit-mode {
+    background-image:
+        linear-gradient(to right, var(--color-accent-5) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--color-accent-5) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100px;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: -1rem;
+}
+
+/* Panel wrapper for grid items */
+.dashboard-panel-wrapper {
+    @apply h-full;
+    animation: panelSlideIn 200ms ease-out;
+}
+
+/* React Grid Layout Overrides */
+.react-grid-layout {
+    @apply relative;
+}
+
+.react-grid-item {
+    @apply transition-all duration-200;
+}
+
+.react-grid-item.react-grid-placeholder {
+    background: var(--color-accent-15) !important;
+    border: 2px dashed var(--color-accent-40) !important;
+    border-radius: 0.5rem;
+    opacity: 1 !important;
+    z-index: 2;
+}
+
+.react-grid-item.resizing {
+    z-index: 100;
+    opacity: 0.9;
+}
+
+.react-grid-item.react-draggable-dragging {
+    z-index: 100;
+    opacity: 0.9;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Resize handles */
+.react-grid-item > .react-resizable-handle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--color-accent-40);
+    border-bottom: 2px solid var(--color-accent-40);
+    transition: border-color var(--transition-fast);
+}
+
+.react-grid-item:hover > .react-resizable-handle::after {
+    border-color: rgba(62, 207, 142, 0.7);
+}
+
+.react-grid-item > .react-resizable-handle.react-resizable-handle-se {
+    bottom: 0;
+    right: 0;
+    cursor: se-resize;
+}
+
+.react-grid-item > .react-resizable-handle.react-resizable-handle-sw {
+    bottom: 0;
+    left: 0;
+    cursor: sw-resize;
+}
+
+.react-grid-item > .react-resizable-handle.react-resizable-handle-ne {
+    top: 0;
+    right: 0;
+    cursor: ne-resize;
+}
+
+.react-grid-item > .react-resizable-handle.react-resizable-handle-nw {
+    top: 0;
+    left: 0;
+    cursor: nw-resize;
+}
+
+.react-grid-item > .react-resizable-handle.react-resizable-handle-n,
+.react-grid-item > .react-resizable-handle.react-resizable-handle-s {
+    left: 50%;
+    margin-left: -10px;
+    cursor: ns-resize;
+}
+
+.react-grid-item > .react-resizable-handle.react-resizable-handle-e,
+.react-grid-item > .react-resizable-handle.react-resizable-handle-w {
+    top: 50%;
+    margin-top: -10px;
+    cursor: ew-resize;
+}
+
+/* Dashboard Panel Styles */
+.dashboard-panel {
+    @apply relative;
+}
+
+.dashboard-panel .drag-handle {
+    touch-action: none;
+}
+
+/* Panel hover effects in edit mode */
+.dashboard-grid.edit-mode .dashboard-panel:hover {
+    box-shadow: 0 0 0 1px var(--color-accent-30);
+}
+
+/* Smooth transitions for grid movements */
+.react-grid-item:not(.react-draggable-dragging):not(.resizing) {
+    transition: transform 200ms ease, width 200ms ease, height 200ms ease !important;
+}
+
+/* Hide resize handle when not in edit mode */
+.dashboard-grid:not(.edit-mode) .react-resizable-handle {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+/* Panel content area */
+.dashboard-panel > div:last-child {
+    @apply flex flex-col;
+}
+
+.dashboard-panel > div:last-child > * {
+    @apply flex-1 min-h-0;
+}
+
+@keyframes panelSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ===== Charts Dashboard Grid (Target Detail Page) ===== */
+.charts-dashboard-grid {
+    @apply relative;
+}
+
+.charts-dashboard-grid.edit-mode {
+    background-image:
+        linear-gradient(to right, var(--color-accent-5) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--color-accent-5) 1px, transparent 1px);
+    background-size: calc(100% / 12) 130px;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    margin: -0.5rem;
+}
+
+.chart-dashboard-panel {
+    @apply h-full;
+}
+
+.chart-dashboard-panel .charts-drag-handle {
+    touch-action: none;
+}
+
+/* Chart Panel Header Stats */
+.chart-panel-header-stats {
+    @apply flex items-center gap-1 text-sm font-mono;
+}
+
+.chart-panel-header-label {
+    @apply text-text-secondary font-medium;
+}
+
+.chart-panel-header-separator {
+    @apply text-text-muted;
+}
+
+.chart-panel-header-value {
+    @apply font-semibold tabular-nums;
+    min-width: 4ch;
+}
+
+.chart-panel-header-divider {
+    @apply text-text-muted opacity-40 mx-0.5;
+}
+
+.chart-panel-header-time {
+    @apply text-xs text-text-muted tabular-nums;
+    min-width: 3.5rem;
+}
+
+.chart-panel-header-live {
+    @apply flex items-center gap-1 text-emerald-400;
+}
+
+.chart-panel-header-live-dot {
+    @apply w-1.5 h-1.5 rounded-full bg-emerald-400;
+    animation: pulse-live 2s ease-in-out infinite;
+}
+
+/* Grid item styles for charts dashboard */
+.charts-dashboard-grid .react-grid-item {
+    @apply transition-all duration-200;
+    z-index: 1;
+}
+
+.charts-dashboard-grid .react-grid-item:hover {
+    z-index: 10;
+}
+
+.charts-dashboard-grid .react-grid-item.react-grid-placeholder {
+    background: var(--color-accent-15) !important;
+    border: 2px dashed var(--color-accent-40) !important;
+    border-radius: 0.5rem;
+    opacity: 1 !important;
+    z-index: 2;
+}
+
+.charts-dashboard-grid .react-grid-item.resizing {
+    z-index: 100;
+    opacity: 0.95;
+    user-select: none;
+}
+
+.charts-dashboard-grid .react-grid-item.react-draggable-dragging {
+    z-index: 100;
+    opacity: 0.95;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    user-select: none;
+}
+
+.charts-dashboard-grid .react-grid-item > .react-resizable-handle {
+    z-index: 50;
+}
+
+.charts-dashboard-grid .react-grid-item > .react-resizable-handle::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--color-accent-40);
+    border-bottom: 2px solid var(--color-accent-40);
+    transition: border-color var(--transition-fast), width 150ms ease, height 150ms ease;
+}
+
+.charts-dashboard-grid .react-grid-item:hover > .react-resizable-handle::after {
+    border-color: rgba(62, 207, 142, 0.7);
+    width: 12px;
+    height: 12px;
+}
+
+.charts-dashboard-grid:not(.edit-mode) .react-resizable-handle {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+.charts-dashboard-grid .react-grid-item:not(.react-draggable-dragging):not(.resizing) {
+    transition: transform 200ms ease, width 200ms ease, height 200ms ease !important;
+}
+
+/* Hide tooltips during resize */
+.charts-dashboard-grid .react-grid-item.resizing .responsive-chart-tooltip {
+    display: none !important;
+}
+
+/* Hover effects in edit mode */
+.charts-dashboard-grid.edit-mode .chart-dashboard-panel:hover {
+    box-shadow: 0 0 0 1px var(--color-accent-30);
+}
+
+/* Panel content wrapper */
+.chart-dashboard-panel > div:last-child {
+    @apply flex flex-col h-full;
+}
+
+.chart-dashboard-panel > div:last-child > * {
+    @apply flex-1 min-h-0;
+}
+
+/* Override chart-tile styles inside dashboard panels */
+.chart-dashboard-panel .chart-tile {
+    @apply h-full border-0 bg-transparent;
+}
+
+.chart-dashboard-panel .chart-tile-header {
+    @apply hidden;
+}
+
+.chart-dashboard-panel .chart-tile-body {
+    @apply h-full;
+}
+
+.chart-dashboard-panel .chart-tile-footer {
+    @apply absolute bottom-2 right-3;
+}
+
+/* Ensure dropdowns appear above other grid items */
+.charts-dashboard-grid .chart-panel-metric-selector:focus {
+    z-index: var(--z-tooltip);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .dashboard-grid.edit-mode {
+        background-size: calc(100% / 6) 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-grid.edit-mode {
+        background-size: calc(100% / 4) 100px;
+    }
+}

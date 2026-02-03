@@ -1,0 +1,97 @@
+services:
+  cpu-burner:
+    build:
+      context: ./cpu-burner
+      dockerfile: Dockerfile
+    container_name: profer-cpu-burner
+    ports:
+      - "6061:6060"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/app/cpu-burner", "-h || true"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "profer.service=cpu-burner"
+      - "profer.description=CPU intensive workload simulator"
+      - "profer.anomaly.type=cpu-spike"
+      - "profer.anomaly.interval=5m"
+      - "profer.anomaly.duration=2m"
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  memory-leaker:
+    build:
+      context: ./memory-leaker
+      dockerfile: Dockerfile
+    container_name: profer-memory-leaker
+    ports:
+      - "6062:6060"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/app/memory-leaker", "-h || true"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "profer.service=memory-leaker"
+      - "profer.description=Memory allocation simulator"
+      - "profer.anomaly.type=memory-spike"
+      - "profer.anomaly.interval=3m"
+      - "profer.anomaly.duration=1m"
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  deadlock-simulator:
+    build:
+      context: ./deadlock-simulator
+      dockerfile: Dockerfile
+    container_name: profer-deadlock-simulator
+    ports:
+      - "6063:6060"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/app/deadlock-simulator", "-h || true"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "profer.service=deadlock-simulator"
+      - "profer.description=Mutex contention simulator"
+      - "profer.anomaly.type=mutex-contention"
+      - "profer.anomaly.interval=10m"
+      - "profer.anomaly.duration=2m"
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  default:
+    name: profer-examples

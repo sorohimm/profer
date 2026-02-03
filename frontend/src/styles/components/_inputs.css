@@ -1,0 +1,200 @@
+/**
+ * Form Input Components
+ * Text inputs, selects, labels
+ */
+
+/* Base Input */
+.input {
+    @apply w-full px-3 py-2 rounded-lg text-sm text-text-primary outline-none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-fast);
+}
+
+.input:focus {
+    border-color: var(--color-border-hover);
+    box-shadow: none;
+}
+
+.input::placeholder {
+    @apply text-text-muted;
+}
+
+.input-sm {
+    @apply px-2 py-1 text-xs;
+}
+
+/* Native Select Styling */
+select.input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23737373'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    padding-right: 36px;
+    appearance: none;
+    cursor: pointer;
+}
+
+select.input option {
+    background: #0d1210;
+    color: #e8ede9;
+}
+
+/* Label */
+.label {
+    @apply block text-xs font-medium text-text-secondary mb-1.5 uppercase tracking-wider;
+}
+
+/* Custom Select Component */
+.select-container {
+    position: relative;
+    display: inline-block;
+}
+
+.select-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.select-trigger:hover:not(:disabled) {
+    color: var(--color-text);
+    border-color: var(--color-border-hover);
+}
+
+.select-trigger:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent-muted);
+}
+
+.select-trigger-open {
+    border-color: var(--color-accent);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.select-trigger-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.select-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.select-chevron {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    transition: transform 0.2s ease;
+}
+
+.select-chevron-open {
+    transform: rotate(180deg);
+}
+
+.select-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border-hover);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg), 0 0 0 1px var(--color-accent-5);
+    z-index: var(--z-dropdown);
+    animation: selectDropdownIn 150ms ease-out;
+}
+
+@keyframes selectDropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.select-option {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.select-option:hover {
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.select-option-selected {
+    color: var(--color-accent);
+    background: var(--color-accent-10);
+}
+
+.select-option-selected:hover {
+    background: var(--color-accent-15);
+}
+
+.select-option:first-child {
+    border-radius: 7px 7px 0 0;
+}
+
+.select-option:last-child {
+    border-radius: 0 0 7px 7px;
+}
+
+.select-option:only-child {
+    border-radius: 7px;
+}
+
+/* Metric Selector (compact) */
+.metric-selector {
+    @apply text-xs bg-transparent rounded px-1.5 py-0.5;
+    @apply cursor-pointer transition-colors;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    max-width: 120px;
+}
+
+.metric-selector:hover {
+    color: var(--color-text);
+    border-color: var(--color-accent);
+}
+
+.metric-selector:focus {
+    @apply outline-none;
+    box-shadow: 0 0 0 1px var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+/* Chart panel metric selector */
+.chart-panel-metric-selector {
+    @apply text-xs bg-transparent border border-linear-border rounded px-1.5 py-0.5;
+    @apply text-text-secondary cursor-pointer;
+    @apply hover:border-linear-border-hover hover:text-text-primary;
+    @apply focus:outline-none focus:border-accent-primary;
+    transition: all var(--transition-fast);
+    max-width: 130px;
+    z-index: var(--z-dropdown);
+}

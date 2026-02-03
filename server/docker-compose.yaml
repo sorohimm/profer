@@ -1,0 +1,92 @@
+version: '3.8'
+
+services:
+  profer:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: profer
+    ports:
+      - "8080:8080"
+    environment:
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=8080
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=profer
+      - DB_PASSWORD=profer
+      - DB_NAME=profer
+      - DB_SSLMODE=disable
+      - STORAGE_PATH=/app/data/profiles
+      - WORKER_COUNT=10
+      - WORKER_PROFILE_TYPES=heap,goroutine
+      - CORS_ALLOWED_ORIGINS=*
+    volumes:
+      - profer_data:/app/data/profiles
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - profer-network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: profer-postgres
+    environment:
+      - POSTGRES_USER=profer
+      - POSTGRES_PASSWORD=profer
+      - POSTGRES_DB=profer
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U profer -d profer"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - profer-network
+
+  minio:
+    image: minio/minio:latest
+    container_name: profer-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: [ "CMD", "mc", "ready", "local" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: profer-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 minioadmin minioadmin;
+      mc mb local/profer-profiles --ignore-existing;
+      mc anonymous set download local/profer-profiles;
+      echo 'Bucket created successfully';
+      "
+
+volumes:
+  profer_data:
+    driver: local
+  postgres_data:
+    driver: local
+  minio-data:
+
+networks:
+  profer-network:
+    driver: bridge

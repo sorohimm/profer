@@ -1,0 +1,90 @@
+/**
+ * CSS Custom Properties (Design Tokens)
+ * Централизованные переменные для консистентного дизайна
+ */
+
+:root {
+    /* ===== Colors: Background ===== */
+    --color-bg: #080c0a;
+    --color-surface: #0d1210;
+    --color-surface-hover: #141a17;
+    --color-surface-elevated: #1a211e;
+    --color-surface-rgb: 13, 18, 16; /* For rgba() usage */
+
+    /* ===== Colors: Borders ===== */
+    --color-border: rgba(120, 160, 140, 0.08);
+    --color-border-hover: rgba(120, 160, 140, 0.15);
+
+    /* ===== Colors: Accent (Primary Brand) ===== */
+    --color-accent: #3ecf8e;
+    --color-accent-hover: #2eb87a;
+    --color-accent-muted: rgba(62, 207, 142, 0.12);
+    --color-accent-rgb: 62, 207, 142; /* For rgba() calculations */
+
+    /* Accent opacity variants (reduces duplication) */
+    --color-accent-5: rgba(62, 207, 142, 0.05);
+    --color-accent-10: rgba(62, 207, 142, 0.10);
+    --color-accent-15: rgba(62, 207, 142, 0.15);
+    --color-accent-20: rgba(62, 207, 142, 0.20);
+    --color-accent-30: rgba(62, 207, 142, 0.30);
+    --color-accent-40: rgba(62, 207, 142, 0.40);
+
+    /* ===== Colors: Semantic ===== */
+    --color-success: #22c55e;
+    --color-success-muted: rgba(16, 185, 129, 0.15);
+    --color-warning: #eab308;
+    --color-warning-muted: rgba(245, 158, 11, 0.15);
+    --color-error: #f43f5e;
+    --color-error-muted: rgba(239, 68, 68, 0.15);
+
+    /* ===== Colors: Text ===== */
+    --color-text: #e8ede9;
+    --color-text-secondary: #9ca89f;
+    --color-text-muted: #5c6660;
+
+    /* ===== Colors: Profile Types ===== */
+    --color-heap: #a78bfa;
+    --color-cpu: #fbbf24;
+    --color-goroutine: #34d399;
+    --color-block: #f472b6;
+    --color-mutex: #22d3ee;
+    --color-allocs: #818cf8;
+
+    /* ===== Transitions ===== */
+    --transition-fast: 150ms ease-out;
+    --transition-medium: 250ms ease-out;
+    --transition-slow: 350ms ease-out;
+
+    /* ===== Spacing (optional, for consistency) ===== */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* ===== Border Radius ===== */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-full: 9999px;
+
+    /* ===== Shadows ===== */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+    /* ===== Z-Index Scale ===== */
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-modal: 500;
+    --z-popover: 600;
+    --z-tooltip: 700;
+    --z-toast: 800;
+    --z-max: 9999;
+
+    /* ===== Typography ===== */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}

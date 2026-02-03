@@ -1,0 +1,36 @@
+/**
+ * Custom Scrollbar Styles
+ */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-accent-15);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(62, 207, 142, 0.25);
+}
+
+/* Thin scrollbar for panels */
+.dashboard-panel ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+.dashboard-panel ::-webkit-scrollbar-thumb {
+    background: var(--color-accent-20);
+    border-radius: 2px;
+}
+
+.dashboard-panel ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent-30);
+}
