@@ -120,7 +120,7 @@ For detailed agent configuration options, see the [Agent README](agent/README.md
 
 | Variable       | Description                  | Default                   |
 |----------------|------------------------------|---------------------------|
-| `DATABASE_URL` | PostgreSQL connection string | `sqlite://data/profer.db` |
+| `DB_URL`       | PostgreSQL connection string | `sqlite://data/profer.db` |
 | `GRPC_PORT`    | gRPC server port for agents  | `9090`                    |
 | `HTTP_PORT`    | HTTP server port for UI      | `8080`                    |
 | `STORAGE_PATH` | Path for profile storage     | `data/profiles`           |
@@ -146,7 +146,7 @@ go run ./cpu-burner
 
 ### Prerequisites
 
-- Go 1.21+
+- Go 1.25+
 - Node.js 18+
 - Docker (optional)
 

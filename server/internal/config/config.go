@@ -48,12 +48,7 @@ type AgentConfig struct {
 }
 
 type DatabaseConfig struct {
-	Host         string
-	User         string
-	Password     string
-	Database     string
-	SSLMode      string
-	Port         int
+	URL          string
 	MaxOpenConns int
 	MaxIdleConns int
 	MaxLifetime  time.Duration
@@ -98,7 +93,7 @@ func Load() *Config {
 
 	mode := StorageMode(getEnv("STORAGE_MODE", ""))
 	if mode == "" {
-		if os.Getenv("DB_HOST") != "" {
+		if os.Getenv("DB_URL") != "" {
 			mode = StorageModePostgres
 		} else {
 			mode = StorageModeLite
@@ -120,15 +115,10 @@ func Load() *Config {
 			ServiceName: getEnv("AGENT_SERVICE_NAME", "profer-server"),
 		},
 		Database: DatabaseConfig{
-			Host:         getEnv("DB_HOST", "localhost"),
-			Port:         getEnvInt("DB_PORT", 5432),
-			User:         getEnv("DB_USER", "profer"),
-			Password:     getEnv("DB_PASSWORD", "profer"),
-			Database:     getEnv("DB_NAME", "profer"),
-			SSLMode:      getEnv("DB_SSLMODE", "disable"),
-			MaxOpenConns: getEnvInt("DB_MAX_OPEN_CONNS", 25),
-			MaxIdleConns: getEnvInt("DB_MAX_IDLE_CONNS", 5),
-			MaxLifetime:  getEnvDuration("DB_MAX_LIFETIME", 5*time.Minute),
+			URL:          getEnv("DB_URL", ""),
+			MaxOpenConns: getEnvInt("DB_MAX_CONNS", 25),
+			MaxIdleConns: getEnvInt("DB_MIN_CONNS", 5),
+			MaxLifetime:  getEnvDuration("DB_CONN_MAX_LIFETIME", 5*time.Minute),
 		},
 		SQLite: SQLiteConfig{
 			Path: getEnv("SQLITE_PATH", "./data/profer.db"),

@@ -87,17 +87,11 @@ func initPostgres(
 	log.Info("initializing Postgres mode")
 
 	db, err := postgres.Open(ctx, postgres.Config{
-		Host:             cfg.Database.Host,
-		Port:             cfg.Database.Port,
-		User:             cfg.Database.User,
-		Password:         cfg.Database.Password,
-		Database:         cfg.Database.Database,
-		SSLMode:          cfg.Database.SSLMode,
-		MaxConns:         int32(cfg.Database.MaxOpenConns),
-		MinConns:         int32(cfg.Database.MaxIdleConns),
-		MaxConnLifetime:  cfg.Database.MaxLifetime,
-		MaxConnIdleTime:  5 * time.Minute,
-		StatementTimeout: 30 * time.Second,
+		URL:             cfg.Database.URL,
+		MaxConns:        int32(cfg.Database.MaxOpenConns),
+		MinConns:        int32(cfg.Database.MaxIdleConns),
+		MaxConnLifetime: cfg.Database.MaxLifetime,
+		MaxConnIdleTime: 5 * time.Minute,
 	}, log)
 	if err != nil {
 		return nil, fmt.Errorf("failed to connect to PostgreSQL: %w", err)

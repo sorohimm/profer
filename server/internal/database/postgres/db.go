@@ -16,17 +16,11 @@ import (
 )
 
 type Config struct {
-	Host             string
-	User             string
-	Password         string
-	Database         string
-	SSLMode          string
-	Port             int
-	MaxConnLifetime  time.Duration
-	MaxConnIdleTime  time.Duration
-	StatementTimeout time.Duration
-	MaxConns         int32
-	MinConns         int32
+	URL             string
+	MaxConns        int32
+	MinConns        int32
+	MaxConnLifetime time.Duration
+	MaxConnIdleTime time.Duration
 }
 
 type DB struct {
@@ -41,9 +35,7 @@ func Open(ctx context.Context, cfg Config, log *logger.Logger) (*DB, error) {
 		log = logger.NewNop()
 	}
 
-	connString := buildConnString(cfg)
-
-	poolCfg, err := pgxpool.ParseConfig(connString)
+	poolCfg, err := pgxpool.ParseConfig(cfg.URL)
 	if err != nil {
 		return nil, fmt.Errorf("postgres: failed to parse config: %w", err)
 	}
@@ -67,9 +59,6 @@ func Open(ctx context.Context, cfg Config, log *logger.Logger) (*DB, error) {
 	}
 
 	log.Info("postgres: connection established",
-		zap.String("host", cfg.Host),
-		zap.Int("port", cfg.Port),
-		zap.String("database", cfg.Database),
 		zap.Int32("max_conns", cfg.MaxConns),
 	)
 
@@ -78,19 +67,6 @@ func Open(ctx context.Context, cfg Config, log *logger.Logger) (*DB, error) {
 		config: cfg,
 		logger: log,
 	}, nil
-}
-
-func buildConnString(cfg Config) string {
-	connStr := fmt.Sprintf(
-		"host=%s port=%d user=%s password=%s dbname=%s sslmode=%s",
-		cfg.Host, cfg.Port, cfg.User, cfg.Password, cfg.Database, cfg.SSLMode,
-	)
-
-	if cfg.StatementTimeout > 0 {
-		connStr += fmt.Sprintf(" statement_timeout=%d", cfg.StatementTimeout.Milliseconds())
-	}
-
-	return connStr
 }
 
 func (db *DB) Config() Config {
